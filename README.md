@@ -2,12 +2,12 @@
 
 <div align="center">
 
-**Multi-Agent Orchestration System for Claude Code**
+**Multi-Agent Orchestration System for OpenCode**
 
 *One command. Eight AI agents working in parallel.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Claude Code](https://img.shields.io/badge/Claude-Code-blueviolet)](https://claude.ai)
+[![OpenCode](https://img.shields.io/badge/OpenCode-blueviolet)](https://opencode.ai)
 [![tmux](https://img.shields.io/badge/tmux-required-green)](https://github.com/tmux/tmux)
 
 [English](README.md) | [Japanese / 日本語](README_ja.md)
@@ -18,7 +18,7 @@
 
 ## What is this?
 
-**multi-agent-shogun** is a system that runs multiple Claude Code instances simultaneously, organized like a feudal Japanese army.
+**multi-agent-shogun** is a system that runs multiple OpenCode instances simultaneously, organized like a feudal Japanese army.
 
 **Why use this?**
 - Give one command, get 8 AI workers executing in parallel
@@ -165,18 +165,18 @@ Then restart your computer and run `install.bat` again.
 | Script | Purpose | When to Run |
 |--------|---------|-------------|
 | `install.bat` | Windows: First-time setup (runs first_setup.sh via WSL) | First time only |
-| `first_setup.sh` | Installs tmux, Node.js, Claude Code CLI | First time only |
-| `shutsujin_departure.sh` | Creates tmux sessions + starts Claude Code + loads instructions | Every day |
+| `first_setup.sh` | Installs tmux, Node.js, OpenCode CLI | First time only |
+| `shutsujin_departure.sh` | Creates tmux sessions + starts OpenCode + loads instructions | Every day |
 
 ### What `install.bat` does automatically:
 - ✅ Checks if WSL2 is installed
 - ✅ Opens Ubuntu and runs `first_setup.sh`
-- ✅ Installs tmux, Node.js, and Claude Code CLI
+- ✅ Installs tmux, Node.js, and OpenCode CLI
 - ✅ Creates necessary directories
 
 ### What `shutsujin_departure.sh` does:
 - ✅ Creates tmux sessions (shogun + multiagent)
-- ✅ Launches Claude Code on all 10 agents
+- ✅ Launches OpenCode on all 10 agents
 - ✅ Automatically loads instruction files for each agent
 - ✅ Resets queue files for a fresh start
 
@@ -195,8 +195,8 @@ If you prefer to install dependencies manually:
 |-------------|----------------|-------|
 | WSL2 + Ubuntu | `wsl --install` in PowerShell | Windows only |
 | tmux | `sudo apt install tmux` | Terminal multiplexer |
-| Node.js v20+ | `nvm install 20` | Required for Claude Code CLI |
-| Claude Code CLI | `npm install -g @anthropic-ai/claude-code` | Anthropic's official CLI |
+| Node.js v20+ | `nvm install 20` | Optional (for MCP tools) |
+| OpenCode CLI | `pip install opencode-cli` | OpenCode official CLI |
 
 </details>
 
@@ -305,7 +305,7 @@ Agents communicate via YAML files and wake each other with tmux send-keys.
 
 ### 📸 5. Screenshot Support
 
-VSCode's Claude Code extension lets you paste screenshots to explain issues. This CLI system brings the same capability:
+VSCode's OpenCode extension lets you paste screenshots to explain issues. This CLI system brings the same capability:
 
 ```
 # Configure your screenshot folder in config/settings.yaml
@@ -421,11 +421,11 @@ This keeps skills **user-driven** — only what you find useful gets added.
 
 ## 🔌 MCP Setup Guide
 
-MCP (Model Context Protocol) servers extend Claude's capabilities. Here's how to set them up:
+MCP (Model Context Protocol) servers extend OpenCode's capabilities. Here's how to set them up:
 
 ### What is MCP?
 
-MCP servers give Claude access to external tools:
+MCP servers give OpenCode access to external tools:
 - **Notion MCP** → Read/write Notion pages
 - **GitHub MCP** → Create PRs, manage issues
 - **Memory MCP** → Remember things across sessions
@@ -436,26 +436,26 @@ Run these commands to add MCP servers:
 
 ```bash
 # 1. Notion - Connect to your Notion workspace
-claude mcp add notion -e NOTION_TOKEN=your_token_here -- npx -y @notionhq/notion-mcp-server
+opencode mcp add notion -e NOTION_TOKEN=your_token_here -- npx -y @notionhq/notion-mcp-server
 
 # 2. Playwright - Browser automation
-claude mcp add playwright -- npx @playwright/mcp@latest
+opencode mcp add playwright -- npx @playwright/mcp@latest
 # Note: Run `npx playwright install chromium` first
 
 # 3. GitHub - Repository operations
-claude mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=your_pat_here -- npx -y @modelcontextprotocol/server-github
+opencode mcp add github -e GITHUB_PERSONAL_ACCESS_TOKEN=your_pat_here -- npx -y @modelcontextprotocol/server-github
 
 # 4. Sequential Thinking - Step-by-step reasoning for complex problems
-claude mcp add sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking
+opencode mcp add sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking
 
 # 5. Memory - Long-term memory across sessions (Recommended!)
-claude mcp add memory -e MEMORY_FILE_PATH="$PWD/memory/shogun_memory.jsonl" -- npx -y @modelcontextprotocol/server-memory
+opencode mcp add memory -e MEMORY_FILE_PATH="$PWD/memory/shogun_memory.jsonl" -- npx -y @modelcontextprotocol/server-memory
 ```
 
 ### Verify Installation
 
 ```bash
-claude mcp list
+opencode mcp list
 ```
 
 You should see all servers with "Connected" status.
@@ -474,7 +474,7 @@ What happens:
 2. Karo assigns:
    - Ashigaru 1: Research GitHub Copilot
    - Ashigaru 2: Research Cursor
-   - Ashigaru 3: Research Claude Code
+    - Ashigaru 3: Research OpenCode
    - Ashigaru 4: Research Codeium
    - Ashigaru 5: Research Amazon CodeWhisperer
 3. All 5 research simultaneously
@@ -525,7 +525,7 @@ language: en   # Japanese + English translation
 │                │                                                    │
 │                ├── Check/Install tmux                               │
 │                ├── Check/Install Node.js v20+ (via nvm)             │
-│                └── Check/Install Claude Code CLI                    │
+│                └── Check/Install OpenCode CLI                    │
 │                                                                     │
 ├─────────────────────────────────────────────────────────────────────┤
 │                      DAILY STARTUP (Run Every Day)                  │
@@ -539,7 +539,7 @@ language: en   # Japanese + English translation
 │      │                                                              │
 │      ├──▶ Reset queue files and dashboard                           │
 │      │                                                              │
-│      └──▶ Launch Claude Code on all agents                          │
+│      └──▶ Launch OpenCode on all agents                          │
 │                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -550,10 +550,10 @@ language: en   # Japanese + English translation
 <summary><b>shutsujin_departure.sh Options</b> (Click to expand)</summary>
 
 ```bash
-# Default: Full startup (tmux sessions + Claude Code launch)
+# Default: Full startup (tmux sessions + OpenCode launch)
 ./shutsujin_departure.sh
 
-# Session setup only (without launching Claude Code)
+# Session setup only (without launching OpenCode)
 ./shutsujin_departure.sh -s
 ./shutsujin_departure.sh --setup-only
 
@@ -581,9 +581,9 @@ tmux attach-session -t shogun     # Connect to give commands
 ```bash
 ./shutsujin_departure.sh -s       # Create sessions only
 
-# Manually start Claude Code on specific agents
-tmux send-keys -t shogun:0 'claude --dangerously-skip-permissions' Enter
-tmux send-keys -t multiagent:0.0 'claude --dangerously-skip-permissions' Enter
+# Manually start OpenCode on specific agents
+tmux send-keys -t shogun:0 'opencode' Enter
+tmux send-keys -t multiagent:0.0 'opencode' Enter
 ```
 
 **Restart After Crash:**
@@ -660,7 +660,7 @@ mcp__memory__read_graph()  ← Works!
 Make sure to start with `--dangerously-skip-permissions`:
 
 ```bash
-claude --dangerously-skip-permissions --system-prompt "..."
+opencode --prompt "..."
 ```
 
 </details>

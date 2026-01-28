@@ -181,46 +181,37 @@ else
 fi
 
 # ============================================================
-# STEP 4: Claude Code CLI チェック
+# STEP 4: OpenCode CLI チェック
 # ============================================================
-log_step "STEP 4: Claude Code CLI チェック"
+log_step "STEP 4: OpenCode CLI チェック"
 
-if command -v claude &> /dev/null; then
-    # バージョン取得を試みる
-    CLAUDE_VERSION=$(claude --version 2>/dev/null || echo "unknown")
-    log_success "Claude Code CLI がインストール済みです"
-    log_info "バージョン: $CLAUDE_VERSION"
-    RESULTS+=("Claude Code CLI: OK")
+if command -v opencode &> /dev/null; then
+    log_success "OpenCode CLI がインストール済みです"
+    RESULTS+=("OpenCode CLI: OK")
 else
-    log_warn "Claude Code CLI がインストールされていません"
+    log_warn "OpenCode CLI がインストールされていません"
     echo ""
-
-    if command -v npm &> /dev/null; then
-        echo "  インストールコマンド:"
-        echo "     npm install -g @anthropic-ai/claude-code"
-        echo ""
-        read -p "  今すぐインストールしますか? [Y/n]: " REPLY
-        REPLY=${REPLY:-Y}
-        if [[ $REPLY =~ ^[Yy]$ ]]; then
-            log_info "Claude Code CLI をインストール中..."
-            npm install -g @anthropic-ai/claude-code
-
-            if command -v claude &> /dev/null; then
-                log_success "Claude Code CLI インストール完了"
-                RESULTS+=("Claude Code CLI: インストール完了")
-            else
-                log_error "インストールに失敗しました。パスを確認してください"
-                RESULTS+=("Claude Code CLI: インストール失敗")
-                HAS_ERROR=true
-            fi
+    
+    echo "  OpenCode CLI のインストール方法:"
+    echo "     pip install opencode-cli"
+    echo ""
+    read -p "  今すぐインストールしますか? [Y/n]: " REPLY
+    REPLY=${REPLY:-Y}
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        log_info "OpenCode CLI をインストール中..."
+        pip install opencode-cli
+        
+        if command -v opencode &> /dev/null; then
+            log_success "OpenCode CLI インストール完了"
+            RESULTS+=("OpenCode CLI: インストール完了")
         else
-            log_warn "インストールをスキップしました"
-            RESULTS+=("Claude Code CLI: 未インストール (スキップ)")
+            log_error "インストールに失敗しました。パスを確認してください"
+            RESULTS+=("OpenCode CLI: インストール失敗")
             HAS_ERROR=true
         fi
     else
-        echo "  npm がインストールされていないため、先に Node.js をインストールしてください"
-        RESULTS+=("Claude Code CLI: 未インストール (npm必要)")
+        log_warn "インストールをスキップしました"
+        RESULTS+=("OpenCode CLI: 未インストール (スキップ)")
         HAS_ERROR=true
     fi
 fi
@@ -422,7 +413,7 @@ echo "  出陣（全エージェント起動）:"
 echo "     ./shutsujin_departure.sh"
 echo ""
 echo "  オプション:"
-echo "     ./shutsujin_departure.sh -s   # セットアップのみ（Claude手動起動）"
+echo "     ./shutsujin_departure.sh -s   # セットアップのみ（OpenCode手動起動）"
 echo "     ./shutsujin_departure.sh -t   # Windows Terminalタブ展開"
 echo ""
 echo "  詳細は README.md を参照してください。"
